@@ -40,7 +40,6 @@
     }
 
     html {
-      scroll-behavior: smooth;
     }
 
     body {
@@ -907,7 +906,7 @@
       `).join("");
 
       section.innerHTML = `
-        <article class="apartment-plate" id="${apt.slug}">
+        <article class="apartment-plate">
           <div class="plate-header">
             <div>
               <div class="plate-kicker">${apt.numberLabel}</div>
@@ -1039,6 +1038,7 @@
     document.addEventListener("DOMContentLoaded", () => {
       const matchedFromUrl = readApartmentFromUrl();
       selectApartment(activeApartmentId, { updateUrl: false, scrollToTabs: false });
+      window.scrollTo(0, 0);
     });
   </script>
 </body>
