@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KLD Apartments — Апартаменты в Калининграде и Светлогорске</title>
+  <!-- Классические антиквенные шрифты для заголовков и чистый наборный шрифт для текста -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       ДИЗАЙН-ТОКЕНЫ: КЛАССИЧЕСКИЙ МИНИМАЛИЗМ И БРОНЗОВО-ЗОЛОТАЯ ТИПОГРАФИКА
+       ===================================================================== */
+    :root {
+      --bg-parchment: #f6f3ec;
+      --bg-surface: #fcfbf8;
+      --bg-elevated: #efeae0;
+      --ink-primary: #1b1916;
+      --ink-secondary: #5c564c;
+      --bronze-gold: #b58d4d;
+      --bronze-gold-light: #cfa968;
+      --bronze-gold-dark: #8c6932;
+      --hairline: rgba(181, 141, 77, 0.34);
+      --hairline-soft: rgba(27, 25, 22, 0.11);
+
+      /* Динамический акцентный цвет выбранной квартиры (по умолчанию №1 — тёмно-зелёный) */
+      --apt-theme: #183a2d;
+      --apt-theme-soft: rgba(24, 58, 45, 0.08);
+      --apt-theme-border: rgba(24, 58, 45, 0.28);
+
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-parchment);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 84px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =====================================================================
+       ВЕРХНЯЯ НАВИГАЦИЯ (БЕЗ WHATSAPP — ТОЛЬКО TELEGRAM И ТЕЛЕФОН)
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 68px;
+      padding: 10px 0;
+    }
+
+    .topbar-brand {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--bronze-gold-dark);
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-telegram {
+      background-color: var(--apt-theme);
+      color: #f7f3ea;
+      border: 1px solid var(--apt-theme);
+    }
+
+    .btn-telegram:hover {
+      background-color: var(--bronze-gold-dark);
+      border-color: var(--bronze-gold-dark);
+    }
+
+    .btn-phone {
+      background-color: var(--bg-surface);
+      color: var(--bronze-gold-dark);
+      border: 1px solid var(--bronze-gold);
+    }
+
+    .btn-phone:hover {
+      background-color: var(--bg-elevated);
+    }
+
+    /* =====================================================================
+       ГЛАВНАЯ ЗАСТАВКА: ЛОГОТИП КОМПАНИИ + ФОТО КАЛИНИНГРАДА ПОД НАДПИСЬЮ
+       ===================================================================== */
+    .hero {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--bronze-gold);
+      margin-bottom: 8px;
+    }
+
+    .hero-logo {
+      font-family: var(--font-serif);
+      font-size: clamp(38px, 7vw, 62px);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bronze-gold-dark);
+      background: linear-gradient(135deg, #c7a262 0%, #9b7438 55%, #c59f5e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(18px, 2.8vw, 24px);
+      color: var(--ink-secondary);
+      margin-top: 6px;
+    }
+
+    .hero-media-frame {
+      position: relative;
+      border: 1px solid var(--bronze-gold);
+      padding: 8px;
+      background-color: var(--bg-surface);
+    }
+
+    .hero-media-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 460px;
+      overflow: hidden;
+      background-color: #1f2925;
+    }
+
+    .hero-media-box img,
+    .hero-media-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-media-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      background-color: var(--apt-theme);
+      color: #f5efe3;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background-color 0.35s ease;
+    }
+
+    .hero-media-caption span.gold-dot {
+      color: var(--bronze-gold-light);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       ПЕРЕКЛЮЧАТЕЛЬ 3 КВАРТИР С ДИНАМИЧЕСКИМ ЦВЕТОМ ПЛАШЕК
+       ===================================================================== */
+    .switcher-section {
+      padding: 28px 0 12px;
+      scroll-margin-top: 84px;
+    }
+
+    .switcher-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronze-gold-dark);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .apartment-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .apt-tab {
+      position: relative;
+      padding: 16px 18px;
+      border-radius: 2px;
+      border: 1px solid var(--bronze-gold);
+      background-color: var(--bg-surface);
+      text-align: left;
+      transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .apt-tab:hover {
+      transform: translateY(-1px);
+    }
+
+    .apt-tab-num {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze-gold);
+      margin-bottom: 4px;
+      transition: color 0.3s ease;
+    }
+
+    .apt-tab-name {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--bronze-gold-dark);
+      transition: color 0.3s ease;
+    }
+
+    .apt-tab-addr {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+      transition: color 0.3s ease;
+    }
+
+    /* Активная вкладка окрашивается в индивидуальный глубокий цвет квартиры */
+    .apt-tab.is-active {
+      background-color: var(--apt-theme);
+      border-color: var(--apt-theme);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .apt-tab.is-active .apt-tab-num {
+      color: var(--bronze-gold-light);
+    }
+
+    .apt-tab.is-active .apt-tab-name {
+      color: #f7f3ea;
+    }
+
+    .apt-tab.is-active .apt-tab-addr {
+      color: rgba(247, 243, 234, 0.82);
+    }
+
+    /* =====================================================================
+       КАРТОЧКА ВЫБРАННОЙ КВАРТИРЫ (ТОЛЬКО НАЗВАНИЕ, АДРЕС, КОМНАТЫ/ГОСТИ)
+       ===================================================================== */
+    .apartment-plate {
+      margin-top: 20px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-top: 4px solid var(--apt-theme);
+      padding: 28px 28px 26px;
+      transition: border-top-color 0.35s ease;
+    }
+
+    .plate-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline-soft);
+    }
+
+    .plate-kicker {
+      display: inline-block;
+      padding: 5px 12px;
+      background-color: var(--apt-theme);
+      color: var(--bronze-gold-light);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      transition: background-color 0.35s ease;
+    }
+
+    .plate-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--bronze-gold-dark);
+    }
+
+    .plate-address {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+    }
+
+    /* Плашка количества комнат и спальных мест в динамическом цвете квартиры */
+    .plate-specs-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 18px;
+      background-color: var(--apt-theme);
+      color: #f8f5ee;
+      border: 1px solid var(--bronze-gold);
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: background-color 0.35s ease;
+    }
+
+    /* =====================================================================
+       КРУПНАЯ ЛЕНТА ФОТОГРАФИЙ (БЕЗ ФИЛЬТРОВ ПО ЗОНАМ И БЕЗ ПОДПИСЕЙ)
+       ===================================================================== */
+    .photo-stream {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .stream-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      padding: 10px;
+      cursor: pointer;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .stream-item:hover {
+      border-color: var(--apt-theme);
+      transform: translateY(-2px);
+    }
+
+    .stream-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: var(--bg-elevated);
+    }
+
+    .stream-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .stream-item:hover .stream-photo-wrap img {
+      transform: scale(1.015);
+    }
+
+    /* Аккуратная заглушка на случай, если фото ещё не положено в локальную папку */
+    .photo-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 24px;
+      text-align: center;
+      background: linear-gradient(145deg, var(--bg-elevated), var(--bg-parchment));
+      border: 1px dashed var(--bronze-gold);
+      color: var(--bronze-gold-dark);
+    }
+
+    .photo-fallback-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .photo-fallback-path {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      word-break: break-all;
+    }
+
+    /* =====================================================================
+       ПОЛНОЭКРАННЫЙ ПРОСМОТР ФОТО (ЛАЙТБОКС БЕЗ ПОДПИСЕЙ И ФИЛЬТРОВ)
+       ===================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 20px 24px;
+      background-color: rgba(16, 15, 13, 0.96);
+      color: #f6f3ec;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lb-counter {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--bronze-gold-light);
+      letter-spacing: 0.08em;
+    }
+
+    .lb-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 2px;
+      border: 1px solid rgba(207, 169, 104, 0.45);
+      background-color: rgba(255, 255, 255, 0.06);
+      color: var(--bronze-gold-light);
+      font-size: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .lb-btn:hover {
+      background-color: var(--apt-theme);
+    }
+
+    .lb-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px 0;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+    }
+
+    .lb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+
+    .lb-arrow.prev { left: 6px; }
+    .lb-arrow.next { right: 6px; }
+
+    /* =====================================================================
+       ПОДВАЛ И МОБИЛЬНАЯ ПАНЕЛЬ СВЯЗИ (БЕЗ WHATSAPP)
+       ===================================================================== */
+    .site-footer {
+      margin-top: 48px;
+      padding: 24px 0;
+      border-top: 1px solid var(--hairline);
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .site-footer .gold-brand {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bronze-gold-dark);
+      margin-bottom: 4px;
+    }
+
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      padding: 10px 14px;
+      gap: 10px;
+      background: rgba(246, 243, 236, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--bronze-gold);
+    }
+
+    .mobile-dock .btn-contact {
+      flex: 1;
+      padding: 12px 10px;
+    }
+
+    @media (max-width: 720px) {
+      .apartment-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .apartment-plate {
+        padding: 20px 18px;
+      }
+
+      .topbar-actions {
+        display: none;
+      }
+
+      .mobile-dock {
+        display: flex;
+      }
+
+      .stream-photo-wrap {
+        aspect-ratio: 4 / 3;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="topbar-brand">KLD Apartments</a>
+      <nav class="topbar-actions" aria-label="Быстрая связь" id="desktopContacts"></nav>
+    </div>
+  </header>
+
+  <!-- ГЛАВНАЯ ЗАСТАВКА С ЛОГОТИПОМ И ФОТО КАЛИНИНГРАДА ПОД НАДПИСЬЮ -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-header">
+        <div class="hero-eyebrow">Частная коллекция апартаментов</div>
+        <h1 class="hero-logo">KLD Apartments</h1>
+        <p class="hero-subtitle">Апартаменты в Калининграде и Светлогорске</p>
+      </div>
+
+      <div class="hero-media-frame">
+        <div class="hero-media-box" id="kaliningradHeroBox">
+          <img
+            id="kaliningradHeroImg"
+            src="./images/kaliningrad-hero.jpg"
+            alt="Калининград"
+            onerror="renderKaliningradFallback(this.parentElement)"
+          />
+        </div>
+        <div class="hero-media-caption">
+          <span>Калининград</span>
+          <span class="gold-dot">✦</span>
+          <span>Балтийский берег</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОСНОВНОЙ КОНТЕНТ -->
+  <main class="container">
+
+    <!-- ВЫБОР КВАРТИРЫ С ДИНАМИЧЕСКИМ ЦВЕТОМ ПЛАШЕК -->
+    <section class="switcher-section" id="apartments" aria-label="Выбор квартиры">
+      <div class="switcher-label">Выберите апартаменты</div>
+      <div class="apartment-tabs" id="apartmentTabs"></div>
+    </section>
+
+    <!-- КАРТОЧКА ВЫБРАННОЙ КВАРТИРЫ + КРУПНАЯ ЛЕНТА ФОТОГРАФИЙ -->
+    <section id="apartmentSection" aria-live="polite"></section>
+
+    <!-- ПОДВАЛ -->
+    <footer class="site-footer">
+      <div class="gold-brand">KLD Apartments</div>
+      <div>Телефон: +7 (911) 459-44-51 · Telegram: @KLDapartments</div>
+    </footer>
+  </main>
+
+  <!-- МОБИЛЬНАЯ НИЖНЯЯ ПАНЕЛЬ (ТОЛЬКО TELEGRAM И ПОЗВОНИТЬ) -->
+  <div class="mobile-dock" id="mobileContacts" aria-label="Связь на телефоне"></div>
+
+  <!-- ПОЛНОЭКРАННЫЙ ЛАЙТБОКС -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <div class="lb-top">
+      <span class="lb-counter" id="lbCounter">1 / 1</span>
+      <button type="button" class="lb-btn" id="lbClose" aria-label="Закрыть">&times;</button>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <button type="button" class="lb-btn lb-arrow prev" id="lbPrev" aria-label="Предыдущее фото">&#8249;</button>
+      <img id="lbImg" src="" alt="" />
+      <button type="button" class="lb-btn lb-arrow next" id="lbNext" aria-label="Следующее фото">&#8250;</button>
+    </div>
+    <div></div>
+  </div>
+
+  <script>
+    /**
+     * =======================================================================
+     * ДАННЫЕ САЙТА И ИНДИВИДУАЛЬНЫЕ ЦВЕТОВЫЕ ТЕМЫ ДЛЯ ТРЁХ КВАРТИР
+     * =======================================================================
+     */
+    const SITE_DATA = {
+      brandName: "KLD Apartments",
+      contacts: {
+        phoneDisplay: "+7 (911) 459-44-51",
+        phoneHref: "tel:+79114594451",
+        telegramUsername: "KLDapartments"
+      },
+      apartments: [
+        {
+          id: 1,
+          slug: "amalenau",
+          aliases: ["1", "amalienau", "amalenau", "амалиенау"],
+          numberLabel: "Квартира №1",
+          title: "Amalienau",
+          address: "Проспект Мира, 49",
+          specs: "2 комнаты · до 6 гостей",
+          themeColor: "#183a2d", // Тёмно-зелёный
+          photos: [
+            "./images/amalienau/01-living.jpg",
+            "./images/amalienau/02-bedroom.jpg",
+            "./images/amalienau/03-kitchen-dining.jpg",
+            "./images/amalienau/04-kitchen-zone.jpg",
+            "./images/amalienau/05-dining-buffet.jpg",
+            "./images/amalienau/06-bathroom-main.jpg",
+            "./images/amalienau/07-wc-guest.jpg"
+          ]
+        },
+        {
+          id: 2,
+          slug: "centre",
+          aliases: ["2", "centre", "center", "центр"],
+          numberLabel: "Квартира №2",
+          title: "Centre",
+          address: "ул. Озерова, 16А",
+          specs: "1 комната · до 4 гостей",
+          themeColor: "#5c1922", // Тёмно-красный
+          photos: [
+            "./images/centre/01-living-window.jpg",
+            "./images/centre/02-living-sofa.jpg",
+            "./images/centre/03-sleeping-zone.jpg",
+            "./images/centre/04-kitchen.jpg",
+            "./images/centre/05-bathroom.jpg"
+          ]
+        },
+        {
+          id: 3,
+          slug: "svetlogorsk",
+          aliases: ["3", "svetlogorsk", "светлогорск"],
+          numberLabel: "Квартира №3",
+          title: "Svetlogorsk",
+          address: "ул. Садовая, 9",
+          specs: "1 комната · до 4 гостей",
+          themeColor: "#162b4d", // Тёмно-синий
+          photos: [
+            "./images/svetlogorsk/01-room-overview.jpg",
+            "./images/svetlogorsk/02-living-zone.jpg",
+            "./images/svetlogorsk/03-loggia.jpg",
+            "./images/svetlogorsk/04-kitchen.jpg",
+            "./images/svetlogorsk/05-bathroom.jpg"
+          ]
+        }
+      ]
+    };
+
+    let activeApartmentId = 1;
+    let lightboxIndex = 0;
+
+    function resolveApartmentId(rawValue) {
+      if (!rawValue) return null;
+      const normalized = decodeURIComponent(String(rawValue))
+        .replace(/^#/, "")
+        .trim()
+        .toLowerCase();
+      if (!normalized) return null;
+
+      const matched = SITE_DATA.apartments.find((apt) =>
+        apt.slug === normalized ||
+        String(apt.id) === normalized ||
+        (Array.isArray(apt.aliases) && apt.aliases.includes(normalized))
+      );
+      return matched ? matched.id : null;
+    }
+
+    /**
+     * Классическая архитектурная иллюстрация Калининграда, если локальный файл
+     * ./images/kaliningrad-hero.jpg ещё не положен в папку проекта.
+     */
+    function renderKaliningradFallback(container) {
+      if (!container || container.dataset.fallbackRendered) return;
+      container.dataset.fallbackRendered = "1";
+      container.innerHTML = `
+        <svg viewBox="0 0 1200 675" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Архитектурный вид Калининграда">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1a2724"/>
+              <stop offset="65%" stop-color="#2c3d37"/>
+              <stop offset="100%" stop-color="#484133"/>
+            </linearGradient>
+            <linearGradient id="goldGlow" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8c6932"/>
+              <stop offset="50%" stop-color="#cfa968"/>
+              <stop offset="100%" stop-color="#8c6932"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="675" fill="url(#skyGrad)"/>
+          <circle cx="940" cy="170" r="92" fill="rgba(207, 169, 104, 0.14)"/>
+          <line x1="0" y1="490" x2="1200" y2="490" stroke="url(#goldGlow)" stroke-width="2" opacity="0.65"/>
+          <rect x="0" y="491" width="1200" height="184" fill="#131917"/>
+          <!-- Классические фронтоны и башни старого города / Амалиенау -->
+          <g fill="#232c28" stroke="#b58d4d" stroke-width="1.5">
+            <rect x="130" y="290" width="170" height="200"/>
+            <polygon points="120,290 215,215 310,290" fill="#2c3732"/>
+            <rect x="330" y="250" width="210" height="240"/>
+            <polygon points="320,250 435,165 550,250" fill="#2c3732"/>
+            <rect x="570" y="210" width="120" height="280"/>
+            <polygon points="562,210 630,125 698,210" fill="#333e38"/>
+            <line x1="630" y1="92" x2="630" y2="125" stroke="#cfa968" stroke-width="2"/>
+            <rect x="720" y="280" width="190" height="210"/>
+            <polygon points="710,280 815,205 920,280" fill="#2c3732"/>
+            <rect x="935" y="320" width="145" height="170"/>
+            <polygon points="928,320 1007,260 1086,320" fill="#2c3732"/>
+          </g>
+          <!-- Отражение в воде реки Преголи -->
+          <g opacity="0.28" stroke="#cfa968" stroke-width="1.5">
+            <line x1="170" y1="525" x2="310" y2="525"/>
+            <line x1="350" y1="550" x2="560" y2="550"/>
+            <line x1="590" y1="578" x2="680" y2="578"/>
+            <line x1="740" y1="605" x2="910" y2="605"/>
+          </g>
+          <text x="600" y="642" text-anchor="middle" fill="#cfa968" font-family="Cormorant Garamond, Georgia, serif" font-size="28" letter-spacing="8">KALININGRAD</text>
+        </svg>
+      `;
+    }
+
+    /**
+     * Заглушка для фотографии квартиры, если файл в ./images/... ещё не загружен
+     */
+    function handlePhotoError(imgEl, photoPath, aptTitle) {
+      const wrap = imgEl.parentElement;
+      if (!wrap || wrap.querySelector(".photo-fallback")) return;
+      imgEl.style.display = "none";
+      const fallback = document.createElement("div");
+      fallback.className = "photo-fallback";
+      fallback.innerHTML = `
+        <div class="photo-fallback-title">${aptTitle}</div>
+        <div class="photo-fallback-path">${photoPath}</div>
+      `;
+      wrap.appendChild(fallback);
+    }
+
+    function readApartmentFromUrl() {
+      const hashId = resolveApartmentId(window.location.hash);
+      if (hashId) {
+        activeApartmentId = hashId;
+        return true;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const queryId = resolveApartmentId(params.get("apt"));
+      if (queryId) {
+        activeApartmentId = queryId;
+        return true;
+      }
+
+      return false;
+    }
+
+    function getActiveApartment() {
+      return SITE_DATA.apartments.find((a) => a.id === activeApartmentId) || SITE_DATA.apartments[0];
+    }
+
+    function applyThemeColor(hexColor) {
+      document.documentElement.style.setProperty("--apt-theme", hexColor);
+    }
+
+    function renderContacts(apt) {
+      const msg = encodeURIComponent(`Здравствуйте! Интересует квартира ${apt.title} (${apt.address}).`);
+      const tgUrl = `https://t.me/${SITE_DATA.contacts.telegramUsername}?text=${msg}`;
+      const telUrl = SITE_DATA.contacts.phoneHref;
+
+      const html = `
+        <a href="${tgUrl}" target="_blank" rel="noopener noreferrer" class="btn-contact btn-telegram">
+          Telegram
+        </a>
+        <a href="${telUrl}" class="btn-contact btn-phone">
+          Позвонить
+        </a>
+      `;
+
+      document.getElementById("desktopContacts").innerHTML = html;
+      document.getElementById("mobileContacts").innerHTML = html;
+    }
+
+    function renderTabs() {
+      const tabsContainer = document.getElementById("apartmentTabs");
+      tabsContainer.innerHTML = SITE_DATA.apartments.map((apt) => {
+        const isActive = apt.id === activeApartmentId;
+        return `
+          <a
+            href="#${apt.slug}"
+            class="apt-tab ${isActive ? "is-active" : ""}"
+            style="--apt-theme: ${apt.themeColor};"
+            data-apt-id="${apt.id}"
+            aria-pressed="${isActive}"
+          >
+            <span class="apt-tab-num">${apt.numberLabel}</span>
+            <span class="apt-tab-name">${apt.title}</span>
+            <span class="apt-tab-addr">${apt.address}</span>
+          </a>
+        `;
+      }).join("");
+
+      tabsContainer.querySelectorAll(".apt-tab").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const selectedId = parseInt(link.dataset.aptId, 10);
+          selectApartment(selectedId, { updateUrl: true, scrollToTabs: false });
+        });
+      });
+    }
+
+    function renderApartmentContent(apt) {
+      const section = document.getElementById("apartmentSection");
+
+      const streamHtml = apt.photos.map((photoUrl, index) => `
+        <div class="stream-item" data-photo-index="${index}" role="button" tabindex="0" aria-label="Открыть фотографию ${index + 1}">
+          <div class="stream-photo-wrap">
+            <img
+              src="${photoUrl}"
+              alt="${apt.title}"
+              loading="lazy"
+              onerror="handlePhotoError(this, '${photoUrl}', '${apt.title}')"
+            />
+          </div>
+        </div>
+      `).join("");
+
+      section.innerHTML = `
+        <article class="apartment-plate" id="${apt.slug}">
+          <div class="plate-header">
+            <div>
+              <div class="plate-kicker">${apt.numberLabel}</div>
+              <h2 class="plate-title">${apt.title}</h2>
+              <p class="plate-address">${apt.address}</p>
+            </div>
+            <div class="plate-specs-badge">${apt.specs}</div>
+          </div>
+        </article>
+
+        <div class="photo-stream" id="photoStream">
+          ${streamHtml}
+        </div>
+      `;
+
+      section.querySelectorAll(".stream-item").forEach((item) => {
+        const idx = parseInt(item.dataset.photoIndex, 10);
+        item.addEventListener("click", () => openLightbox(idx));
+        item.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(idx);
+          }
+        });
+      });
+    }
+
+    function selectApartment(aptId, options = {}) {
+      const { updateUrl = true, scrollToTabs = false } = options;
+      const apt = SITE_DATA.apartments.find((a) => a.id === aptId) || SITE_DATA.apartments[0];
+      activeApartmentId = apt.id;
+
+      applyThemeColor(apt.themeColor);
+      document.title = `${apt.title} — ${SITE_DATA.brandName}`;
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.delete("apt");
+          url.hash = apt.slug;
+          window.history.replaceState({}, "", url.toString());
+        } catch (err) {}
+      }
+
+      renderTabs();
+      renderContacts(apt);
+      renderApartmentContent(apt);
+
+      if (scrollToTabs) {
+        const switcher = document.getElementById("apartments");
+        if (switcher) {
+          switcher.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+
+    window.addEventListener("hashchange", () => {
+      const hashId = resolveApartmentId(window.location.hash);
+      if (hashId) {
+        selectApartment(hashId, { updateUrl: false, scrollToTabs: true });
+      }
+    });
+
+    /* =======================================================================
+       ПОЛНОЭКРАННЫЙ ЛАЙТБОКС
+       ======================================================================= */
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCounter = document.getElementById("lbCounter");
+
+    function openLightbox(index) {
+      const apt = getActiveApartment();
+      if (!apt.photos || !apt.photos.length) return;
+      lightboxIndex = index;
+      updateLightbox(apt);
+      lightbox.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    function updateLightbox(apt) {
+      const photos = apt.photos;
+      lightboxIndex = ((lightboxIndex % photos.length) + photos.length) % photos.length;
+      const currentPhoto = photos[lightboxIndex];
+      lbImg.src = currentPhoto;
+      lbImg.alt = apt.title;
+      lbCounter.textContent = `${lightboxIndex + 1} / ${photos.length}`;
+    }
+
+    function stepLightbox(delta) {
+      const apt = getActiveApartment();
+      lightboxIndex += delta;
+      updateLightbox(apt);
+    }
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => stepLightbox(-1));
+    document.getElementById("lbNext").addEventListener("click", () => stepLightbox(1));
+
+    document.getElementById("lbStage").addEventListener("click", (e) => {
+      if (e.target.id === "lbStage") {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    let touchStartX = 0;
+    document.getElementById("lbStage").addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.getElementById("lbStage").addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 45) {
+        stepLightbox(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const matchedFromUrl = readApartmentFromUrl();
+      selectApartment(activeApartmentId, { updateUrl: false, scrollToTabs: matchedFromUrl });
+    });
+  </script>
+</body>
+</html>
