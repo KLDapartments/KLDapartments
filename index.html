@@ -734,6 +734,7 @@
 
     let activeApartmentId = 1;
     let lightboxIndex = 0;
+    if ("scrollRestoration" in history) { history.scrollRestoration = "manual"; }
 
     function resolveApartmentId(rawValue) {
       if (!rawValue) return null;
