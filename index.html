@@ -233,6 +233,7 @@
        ===================================================================== */
     .switcher-section {
       padding: 28px 0 12px;
+      scroll-margin-top: 84px;
     }
 
     .switcher-label {
@@ -630,7 +631,7 @@
   <main class="container">
 
     <!-- ВЫБОР КВАРТИРЫ С ДИНАМИЧЕСКИМ ЦВЕТОМ ПЛАШЕК -->
-    <section class="switcher-section" aria-label="Выбор квартиры">
+    <section class="switcher-section" id="apartments" aria-label="Выбор квартиры">
       <div class="switcher-label">Выберите апартаменты</div>
       <div class="apartment-tabs" id="apartmentTabs"></div>
     </section>
@@ -678,6 +679,8 @@
       apartments: [
         {
           id: 1,
+          slug: "amalenau",
+          aliases: ["1", "amalienau", "amalenau", "амалиенау"],
           numberLabel: "Квартира №1",
           title: "Amalienau",
           address: "Проспект Мира, 49",
@@ -695,6 +698,8 @@
         },
         {
           id: 2,
+          slug: "centre",
+          aliases: ["2", "centre", "center", "центр"],
           numberLabel: "Квартира №2",
           title: "Centre",
           address: "ул. Озерова, 16А",
@@ -710,6 +715,8 @@
         },
         {
           id: 3,
+          slug: "svetlogorsk",
+          aliases: ["3", "svetlogorsk", "светлогорск"],
           numberLabel: "Квартира №3",
           title: "Svetlogorsk",
           address: "ул. Садовая, 9",
@@ -728,6 +735,22 @@
 
     let activeApartmentId = 1;
     let lightboxIndex = 0;
+
+    function resolveApartmentId(rawValue) {
+      if (!rawValue) return null;
+      const normalized = decodeURIComponent(String(rawValue))
+        .replace(/^#/, "")
+        .trim()
+        .toLowerCase();
+      if (!normalized) return null;
+
+      const matched = SITE_DATA.apartments.find((apt) =>
+        apt.slug === normalized ||
+        String(apt.id) === normalized ||
+        (Array.isArray(apt.aliases) && apt.aliases.includes(normalized))
+      );
+      return matched ? matched.id : null;
+    }
 
     /**
      * Классическая архитектурная иллюстрация Калининграда, если локальный файл
@@ -797,11 +820,20 @@
     }
 
     function readApartmentFromUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const aptId = parseInt(params.get("apt"), 10);
-      if ([1, 2, 3].includes(aptId)) {
-        activeApartmentId = aptId;
+      const hashId = resolveApartmentId(window.location.hash);
+      if (hashId) {
+        activeApartmentId = hashId;
+        return true;
       }
+
+      const params = new URLSearchParams(window.location.search);
+      const queryId = resolveApartmentId(params.get("apt"));
+      if (queryId) {
+        activeApartmentId = queryId;
+        return true;
+      }
+
+      return false;
     }
 
     function getActiveApartment() {
@@ -835,8 +867,8 @@
       tabsContainer.innerHTML = SITE_DATA.apartments.map((apt) => {
         const isActive = apt.id === activeApartmentId;
         return `
-          <button
-            type="button"
+          <a
+            href="#${apt.slug}"
             class="apt-tab ${isActive ? "is-active" : ""}"
             style="--apt-theme: ${apt.themeColor};"
             data-apt-id="${apt.id}"
@@ -845,14 +877,15 @@
             <span class="apt-tab-num">${apt.numberLabel}</span>
             <span class="apt-tab-name">${apt.title}</span>
             <span class="apt-tab-addr">${apt.address}</span>
-          </button>
+          </a>
         `;
       }).join("");
 
-      tabsContainer.querySelectorAll(".apt-tab").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const selectedId = parseInt(btn.dataset.aptId, 10);
-          selectApartment(selectedId, true);
+      tabsContainer.querySelectorAll(".apt-tab").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const selectedId = parseInt(link.dataset.aptId, 10);
+          selectApartment(selectedId, { updateUrl: true, scrollToTabs: false });
         });
       });
     }
@@ -874,7 +907,7 @@
       `).join("");
 
       section.innerHTML = `
-        <article class="apartment-plate">
+        <article class="apartment-plate" id="${apt.slug}">
           <div class="plate-header">
             <div>
               <div class="plate-kicker">${apt.numberLabel}</div>
@@ -902,16 +935,19 @@
       });
     }
 
-    function selectApartment(aptId, updateUrl = true) {
+    function selectApartment(aptId, options = {}) {
+      const { updateUrl = true, scrollToTabs = false } = options;
       const apt = SITE_DATA.apartments.find((a) => a.id === aptId) || SITE_DATA.apartments[0];
       activeApartmentId = apt.id;
 
       applyThemeColor(apt.themeColor);
+      document.title = `${apt.title} — ${SITE_DATA.brandName}`;
 
       if (updateUrl && window.history && window.history.replaceState) {
         try {
           const url = new URL(window.location.href);
-          url.searchParams.set("apt", String(apt.id));
+          url.searchParams.delete("apt");
+          url.hash = apt.slug;
           window.history.replaceState({}, "", url.toString());
         } catch (err) {}
       }
@@ -919,7 +955,21 @@
       renderTabs();
       renderContacts(apt);
       renderApartmentContent(apt);
+
+      if (scrollToTabs) {
+        const switcher = document.getElementById("apartments");
+        if (switcher) {
+          switcher.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
     }
+
+    window.addEventListener("hashchange", () => {
+      const hashId = resolveApartmentId(window.location.hash);
+      if (hashId) {
+        selectApartment(hashId, { updateUrl: false, scrollToTabs: true });
+      }
+    });
 
     /* =======================================================================
        ПОЛНОЭКРАННЫЙ ЛАЙТБОКС
@@ -987,8 +1037,8 @@
     }, { passive: true });
 
     document.addEventListener("DOMContentLoaded", () => {
-      readApartmentFromUrl();
-      selectApartment(activeApartmentId, false);
+      const matchedFromUrl = readApartmentFromUrl();
+      selectApartment(activeApartmentId, { updateUrl: false, scrollToTabs: matchedFromUrl });
     });
   </script>
 </body>
