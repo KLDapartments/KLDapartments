@@ -967,7 +967,7 @@
     window.addEventListener("hashchange", () => {
       const hashId = resolveApartmentId(window.location.hash);
       if (hashId) {
-        selectApartment(hashId, { updateUrl: false, scrollToTabs: true });
+        selectApartment(hashId, { updateUrl: false, scrollToTabs: false });
       }
     });
 
@@ -1038,7 +1038,7 @@
 
     document.addEventListener("DOMContentLoaded", () => {
       const matchedFromUrl = readApartmentFromUrl();
-      selectApartment(activeApartmentId, { updateUrl: false, scrollToTabs: matchedFromUrl });
+      selectApartment(activeApartmentId, { updateUrl: false, scrollToTabs: false });
     });
   </script>
 </body>
