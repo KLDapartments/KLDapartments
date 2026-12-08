@@ -39,9 +39,6 @@
       padding: 0;
     }
 
-    html {
-    }
-
     body {
       background-color: var(--bg-parchment);
       color: var(--ink-primary);
@@ -378,6 +375,175 @@
     }
 
     /* =====================================================================
+       КАЛЕНДАРЬ ЗАНЯТОСТИ КВАРТИРЫ (ТОЛЬКО ПРОСМОТР + ПЕРЕКЛЮЧЕНИЕ МЕСЯЦЕВ)
+       ===================================================================== */
+    .calendar-block {
+      margin-top: 24px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      padding: 24px 26px;
+      user-select: none;
+    }
+
+    .cal-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--hairline-soft);
+    }
+
+    .cal-heading-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cal-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze-gold-dark);
+    }
+
+    .cal-month-title {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.6vw, 30px);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink-primary);
+      text-transform: capitalize;
+    }
+
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cal-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 2px;
+      border: 1px solid var(--bronze-gold);
+      background-color: var(--bg-parchment);
+      color: var(--apt-theme);
+      font-size: 20px;
+      font-weight: 500;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .cal-nav-btn:hover:not(:disabled) {
+      background-color: var(--apt-theme);
+      border-color: var(--apt-theme);
+      color: #f8f5ee;
+    }
+
+    .cal-nav-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+      border-color: var(--hairline);
+      color: var(--ink-secondary);
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .cal-weekday {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      padding: 6px 2px;
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      max-height: 54px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2px;
+      border: 1px solid var(--hairline-soft);
+      background-color: var(--bg-parchment);
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 400;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .cal-day.is-empty {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .cal-day.is-past {
+      color: rgba(92, 86, 76, 0.42);
+      background-color: rgba(239, 234, 224, 0.45);
+    }
+
+    .cal-day.is-today {
+      border-color: var(--bronze-gold);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px var(--bronze-gold);
+    }
+
+    .cal-day.is-booked {
+      background-color: var(--apt-theme);
+      border-color: var(--apt-theme);
+      color: #f8f5ee;
+      font-weight: 600;
+      box-shadow: none;
+    }
+
+    .cal-legend {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline-soft);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .cal-legend-swatch {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      border-radius: 2px;
+      background-color: var(--apt-theme);
+      border: 1px solid var(--apt-theme);
+    }
+
+    .cal-legend strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    /* =====================================================================
        КРУПНАЯ ЛЕНТА ФОТОГРАФИЙ (БЕЗ ФИЛЬТРОВ ПО ЗОНАМ И БЕЗ ПОДПИСЕЙ)
        ===================================================================== */
     .photo-stream {
@@ -571,8 +737,13 @@
         grid-template-columns: 1fr;
       }
 
-      .apartment-plate {
+      .apartment-plate,
+      .calendar-block {
         padding: 20px 18px;
+      }
+
+      .cal-day {
+        font-size: 13px;
       }
 
       .topbar-actions {
@@ -635,7 +806,7 @@
       <div class="apartment-tabs" id="apartmentTabs"></div>
     </section>
 
-    <!-- КАРТОЧКА ВЫБРАННОЙ КВАРТИРЫ + КРУПНАЯ ЛЕНТА ФОТОГРАФИЙ -->
+    <!-- КАРТОЧКА ВЫБРАННОЙ КВАРТИРЫ + КАЛЕНДАРЬ + КРУПНАЯ ЛЕНТА ФОТОГРАФИЙ -->
     <section id="apartmentSection" aria-live="polite"></section>
 
     <!-- ПОДВАЛ -->
@@ -670,6 +841,8 @@
      */
     const SITE_DATA = {
       brandName: "KLD Apartments",
+      bookingsUrl: "cal/bookings.json",
+      maxMonthsAhead: 12,
       contacts: {
         phoneDisplay: "+7 (911) 459-44-51",
         phoneHref: "tel:+79114594451",
@@ -685,6 +858,7 @@
           address: "Проспект Мира, 49",
           specs: "2 комнаты · до 6 гостей",
           themeColor: "#183a2d", // Тёмно-зелёный
+          colorName: "тёмно-зелёным",
           photos: [
             "./images/amalienau/01-living.jpg",
             "./images/amalienau/02-bedroom.jpg",
@@ -704,6 +878,7 @@
           address: "ул. Озерова, 16А",
           specs: "1 комната · до 4 гостей",
           themeColor: "#5c1922", // Тёмно-красный
+          colorName: "тёмно-красным",
           photos: [
             "./images/centre/01-living-window.jpg",
             "./images/centre/02-living-sofa.jpg",
@@ -721,6 +896,7 @@
           address: "ул. Садовая, 9",
           specs: "1 комната · до 4 гостей",
           themeColor: "#162b4d", // Тёмно-синий
+          colorName: "тёмно-синим",
           photos: [
             "./images/svetlogorsk/01-room-overview.jpg",
             "./images/svetlogorsk/02-living-zone.jpg",
@@ -732,9 +908,42 @@
       ]
     };
 
+    const WEEKDAYS_RU = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+    const MONTHS_RU = [
+      "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
+      "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"
+    ];
+
     let activeApartmentId = 1;
     let lightboxIndex = 0;
-    if ("scrollRestoration" in history) { history.scrollRestoration = "manual"; }
+    let bookingsBySlug = {};
+
+    // Смещение месяца от текущего (0 = текущий месяц, до maxMonthsAhead)
+    const monthOffsetsByApt = {
+      amalenau: 0,
+      centre: 0,
+      svetlogorsk: 0
+    };
+
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+
+    function formatIsoDate(year, monthIndex, day) {
+      const m = String(monthIndex + 1).padStart(2, "0");
+      const d = String(day).padStart(2, "0");
+      return `${year}-${m}-${d}`;
+    }
+
+    function getTodayDateParts() {
+      const now = new Date();
+      return {
+        year: now.getFullYear(),
+        month: now.getMonth(),
+        day: now.getDate(),
+        iso: formatIsoDate(now.getFullYear(), now.getMonth(), now.getDate())
+      };
+    }
 
     function resolveApartmentId(rawValue) {
       if (!rawValue) return null;
@@ -752,10 +961,6 @@
       return matched ? matched.id : null;
     }
 
-    /**
-     * Классическая архитектурная иллюстрация Калининграда, если локальный файл
-     * ./images/kaliningrad-hero.jpg ещё не положен в папку проекта.
-     */
     function renderKaliningradFallback(container) {
       if (!container || container.dataset.fallbackRendered) return;
       container.dataset.fallbackRendered = "1";
@@ -777,7 +982,6 @@
           <circle cx="940" cy="170" r="92" fill="rgba(207, 169, 104, 0.14)"/>
           <line x1="0" y1="490" x2="1200" y2="490" stroke="url(#goldGlow)" stroke-width="2" opacity="0.65"/>
           <rect x="0" y="491" width="1200" height="184" fill="#131917"/>
-          <!-- Классические фронтоны и башни старого города / Амалиенау -->
           <g fill="#232c28" stroke="#b58d4d" stroke-width="1.5">
             <rect x="130" y="290" width="170" height="200"/>
             <polygon points="120,290 215,215 310,290" fill="#2c3732"/>
@@ -791,7 +995,6 @@
             <rect x="935" y="320" width="145" height="170"/>
             <polygon points="928,320 1007,260 1086,320" fill="#2c3732"/>
           </g>
-          <!-- Отражение в воде реки Преголи -->
           <g opacity="0.28" stroke="#cfa968" stroke-width="1.5">
             <line x1="170" y1="525" x2="310" y2="525"/>
             <line x1="350" y1="550" x2="560" y2="550"/>
@@ -803,9 +1006,6 @@
       `;
     }
 
-    /**
-     * Заглушка для фотографии квартиры, если файл в ./images/... ещё не загружен
-     */
     function handlePhotoError(imgEl, photoPath, aptTitle) {
       const wrap = imgEl.parentElement;
       if (!wrap || wrap.querySelector(".photo-fallback")) return;
@@ -890,6 +1090,108 @@
       });
     }
 
+    function buildCalendarHtml(apt) {
+      const offset = monthOffsetsByApt[apt.slug] || 0;
+      const today = getTodayDateParts();
+      const targetDate = new Date(today.year, today.month + offset, 1);
+      const year = targetDate.getFullYear();
+      const month = targetDate.getMonth();
+
+      const firstDayOfWeek = (targetDate.getDay() + 6) % 7; // Понедельник = 0, Воскресенье = 6
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      const bookedSet = new Set(Array.isArray(bookingsBySlug[apt.slug]) ? bookingsBySlug[apt.slug] : []);
+
+      const weekdaysHtml = WEEKDAYS_RU.map(
+        (dayName) => `<div class="cal-weekday">${dayName}</div>`
+      ).join("");
+
+      const cells = [];
+
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        cells.push(`<div class="cal-day is-empty" aria-hidden="true"></div>`);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = formatIsoDate(year, month, day);
+        const isBooked = bookedSet.has(iso);
+        const isToday = iso === today.iso;
+        const isPast = iso < today.iso;
+
+        const classes = ["cal-day"];
+        if (isPast) classes.push("is-past");
+        if (isToday) classes.push("is-today");
+        if (isBooked) classes.push("is-booked");
+
+        cells.push(`<div class="${classes.join(" ")}" aria-disabled="true">${day}</div>`);
+      }
+
+      const isPrevDisabled = offset <= 0;
+      const isNextDisabled = offset >= SITE_DATA.maxMonthsAhead;
+
+      return `
+        <div class="calendar-block" id="calendar-${apt.slug}" style="--apt-theme: ${apt.themeColor};">
+          <div class="cal-top-bar">
+            <div class="cal-heading-group">
+              <span class="cal-eyebrow">Календарь занятости · ${apt.title}</span>
+              <h3 class="cal-month-title">${MONTHS_RU[month]} ${year}</h3>
+            </div>
+            <div class="cal-nav" aria-label="Переключение месяцев">
+              <button
+                type="button"
+                class="cal-nav-btn"
+                id="calPrevBtn"
+                aria-label="Предыдущий месяц"
+                ${isPrevDisabled ? "disabled" : ""}
+              >&#8249;</button>
+              <button
+                type="button"
+                class="cal-nav-btn"
+                id="calNextBtn"
+                aria-label="Следующий месяц"
+                ${isNextDisabled ? "disabled" : ""}
+              >&#8250;</button>
+            </div>
+          </div>
+
+          <div class="cal-weekdays">${weekdaysHtml}</div>
+          <div class="cal-days">${cells.join("")}</div>
+
+          <div class="cal-legend">
+            <span class="cal-legend-swatch" style="background-color: ${apt.themeColor}; border-color: ${apt.themeColor};" aria-hidden="true"></span>
+            <div>
+              Даты, закрашенные <strong>${apt.colorName}</strong> цветом, заняты. Выберите свободные даты и свяжитесь с нами.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindCalendarEvents(apt) {
+      const prevBtn = document.getElementById("calPrevBtn");
+      const nextBtn = document.getElementById("calNextBtn");
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+          const current = monthOffsetsByApt[apt.slug] || 0;
+          if (current > 0) {
+            monthOffsetsByApt[apt.slug] = current - 1;
+            renderApartmentContent(apt);
+          }
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          const current = monthOffsetsByApt[apt.slug] || 0;
+          if (current < SITE_DATA.maxMonthsAhead) {
+            monthOffsetsByApt[apt.slug] = current + 1;
+            renderApartmentContent(apt);
+          }
+        });
+      }
+    }
+
     function renderApartmentContent(apt) {
       const section = document.getElementById("apartmentSection");
 
@@ -918,10 +1220,14 @@
           </div>
         </article>
 
+        ${buildCalendarHtml(apt)}
+
         <div class="photo-stream" id="photoStream">
           ${streamHtml}
         </div>
       `;
+
+      bindCalendarEvents(apt);
 
       section.querySelectorAll(".stream-item").forEach((item) => {
         const idx = parseInt(item.dataset.photoIndex, 10);
@@ -933,6 +1239,20 @@
           }
         });
       });
+    }
+
+    async function loadBookings() {
+      try {
+        const response = await fetch(`${SITE_DATA.bookingsUrl}?v=${Date.now()}`);
+        if (!response.ok) return;
+        const data = await response.json();
+        if (data && typeof data === "object") {
+          bookingsBySlug = data;
+          renderApartmentContent(getActiveApartment());
+        }
+      } catch (err) {
+        // Если bookings.json ещё не создан, календарь спокойно отобразит свободные даты
+      }
     }
 
     function selectApartment(aptId, options = {}) {
@@ -1037,8 +1357,9 @@
     }, { passive: true });
 
     document.addEventListener("DOMContentLoaded", () => {
-      const matchedFromUrl = readApartmentFromUrl();
+      readApartmentFromUrl();
       selectApartment(activeApartmentId, { updateUrl: false, scrollToTabs: false });
+      loadBookings();
       window.scrollTo(0, 0);
     });
   </script>
