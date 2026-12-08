@@ -9,15 +9,15 @@ APARTMENTS = {
     "amalenau": [
         #ССЫЛКА_НА_GOOGLE_CALENDAR_AMALENAU
         "https://calendar.google.com/calendar/ical/dd27565757366cca603052a3e078b7d4750665783ea45a4a13f7fb7177026e50%40group.calendar.google.com/private-4ceb235401e8af6b1adf1f2ee9ca8d1c/basic.ics",
-        "ССЫЛКА_С_АВИТО_AMALENAU",
-        "ССЫЛКА_С_СУТОЧНО_AMALENAU",
+        "",
+        "",
     ],
     "centre": [
-        "ССЫЛКА_НА_GOOGLE_CALENDAR_CENTRE",
-        "ССЫЛКА_С_АВИТО_CENTRE",
+        "",
+        "",
     ],
     "svetlogorsk": [
-        "ССЫЛКА_НА_GOOGLE_CALENDAR_SVETLOGORSK",
+        "",
     ]
 }
 
