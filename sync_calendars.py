@@ -7,17 +7,16 @@ from icalendar import Calendar, Event
 # Настройка квартир и их источников (.ics ссылок)
 APARTMENTS = {
     "amalenau": [
-        #ССЫЛКА_НА_GOOGLE_CALENDAR_AMALENAU
-        "https://calendar.google.com/calendar/ical/dd27565757366cca603052a3e078b7d4750665783ea45a4a13f7fb7177026e50%40group.calendar.google.com/private-4ceb235401e8af6b1adf1f2ee9ca8d1c/basic.ics",
-        "",
-        "",
+        #ССЫЛКА_НА_SUTOCHNO.RU_CALENDAR_AMALENAU
+        "https://sutochno.ru/calendar/ical/9e55b04a79fbda19c70cd324f2e25efd275e107.ics",
     ],
     "centre": [
-        "",
-        "",
+        #ССЫЛКА_НА_SUTOCHNO.RU_CALENDAR_CENTRE
+        "https://sutochno.ru/calendar/ical/5de27b158aba4ff7c327111d9bb5f05fbed7525.ics",
     ],
     "svetlogorsk": [
-        "",
+        #ССЫЛКА_НА_SUTOCHNO.RU_CALENDAR_SVETLOGORSK
+        "https://sutochno.ru/calendar/ical/5f2ce210d7f7f6c43b48891e5ebeed2b78653b0.ics",
     ]
 }
 
