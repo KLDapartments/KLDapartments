@@ -1,3 +1,4 @@
+import csv
 import json
 import os
 import urllib.request
@@ -108,5 +109,23 @@ for apt_name, checkout_dates in cleaning_by_apt.items():
 # Сохраняем общий JSON для сайта
 with open("cal/bookings.json", "w", encoding="utf-8") as f:
     json.dump(all_bookings_json, f, ensure_ascii=False, indent=2)
+
+# Считаем количество занятых дней по месяцам для каждой квартиры
+monthly_rows = []
+for apt_name in APARTMENTS:
+    month_counts = {}
+    for date_str in all_bookings_json.get(apt_name, []):
+        month_key = date_str[:7]
+        month_counts[month_key] = month_counts.get(month_key, 0) + 1
+
+    for month_key in sorted(month_counts.keys()):
+        monthly_rows.append([month_key, apt_name, month_counts[month_key]])
+
+monthly_rows.sort(key=lambda r: (r[0], r[1]))
+
+with open("cal/monthly_days.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerow(["month", "apartment", "days_booked"])
+    writer.writerows(monthly_rows)
 
 print("Синхронизация успешно завершена!")
