@@ -14,7 +14,7 @@ APARTMENTS = {
     ],
     "svetlogorsk": [
         "https://sutochno.ru/calendar/ical/5f2ce210d7f7f6c43b48891e5ebeed2b78653b0.ics",
-    ]
+    ],
 }
 
 APARTMENT_LABELS = {
@@ -26,33 +26,28 @@ APARTMENT_LABELS = {
 os.makedirs("cal", exist_ok=True)
 all_bookings_json = {}
 
-cleaning_cal = Calendar()
-cleaning_cal.add("prodid", "-//KLDapartments//Cleaning Sync//RU")
-cleaning_cal.add("version", "2.0")
-cleaning_cal.add("x-wr-calname", "Уборки KLDapartments")
-
-# Собираем уникальные пары (дата_выезда, название_квартиры)
-cleaning_tasks = set()
+# Собираем даты выезда отдельно для каждой квартиры
+cleaning_by_apt = {apt_name: set() for apt_name in APARTMENTS}
 
 for apt_name, urls in APARTMENTS.items():
     booked_dates = set()
     merged_cal = Calendar()
-    merged_cal.add('prodid', '-//Rental Sync//mxm.dk//')
-    merged_cal.add('version', '2.0')
+    merged_cal.add("prodid", "-//Rental Sync//mxm.dk//")
+    merged_cal.add("version", "2.0")
 
     for url in urls:
         if not url.startswith("http"):
             continue
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=15) as response:
                 cal_data = response.read()
 
             cal = Calendar.from_ical(cal_data)
             for component in cal.walk():
                 if component.name == "VEVENT":
-                    dtstart = component.get('dtstart').dt
-                    dtend = component.get('dtend').dt
+                    dtstart = component.get("dtstart").dt
+                    dtend = component.get("dtend").dt
 
                     # Приводим к формату date (без времени)
                     if isinstance(dtstart, datetime):
@@ -66,16 +61,16 @@ for apt_name, urls in APARTMENTS.items():
                         booked_dates.add(curr.strftime("%Y-%m-%d"))
                         curr += timedelta(days=1)
 
-                    # Фиксируем дату выезда для календаря уборок
+                    # Фиксируем дату выезда для отдельного календаря уборок квартиры
                     if dtend > dtstart:
-                        cleaning_tasks.add((dtend, apt_name))
+                        cleaning_by_apt[apt_name].add(dtend)
 
                     # Добавляем событие в общий .ics файл для площадок
                     event = Event()
-                    event.add('summary', 'Занято')
-                    event.add('dtstart', dtstart)
-                    event.add('dtend', dtend)
-                    event.add('uid', f"{apt_name}-{dtstart}-{dtend}@sync")
+                    event.add("summary", "Занято")
+                    event.add("dtstart", dtstart)
+                    event.add("dtend", dtend)
+                    event.add("uid", f"{apt_name}-{dtstart}-{dtend}@sync")
                     merged_cal.add_component(event)
         except Exception as e:
             print(f"Ошибка при чтении {url}: {e}")
@@ -87,19 +82,28 @@ for apt_name, urls in APARTMENTS.items():
     with open(f"cal/{apt_name}.ics", "wb") as f:
         f.write(merged_cal.to_ical())
 
-# Формируем общий календарь уборок по датам выезда
-for checkout_date, apt_name in sorted(cleaning_tasks, key=lambda item: (item[0], item[1])):
+# Формируем три отдельных .ics файла уборок по каждой квартире
+for apt_name, checkout_dates in cleaning_by_apt.items():
     apt_title = APARTMENT_LABELS.get(apt_name, apt_name)
-    clean_event = Event()
-    clean_event.add("summary", f"Уборка: {apt_title}")
-    clean_event.add("dtstart", checkout_date)
-    # Для события на весь день DTEND ставим на следующий день
-    clean_event.add("dtend", checkout_date + timedelta(days=1))
-    clean_event.add("uid", f"clean-{apt_name}-{checkout_date.strftime('%Y%m%d')}@kldapartments")
-    cleaning_cal.add_component(clean_event)
+    apt_clean_cal = Calendar()
+    apt_clean_cal.add("prodid", f"-//KLDapartments//Cleaning {apt_title}//RU")
+    apt_clean_cal.add("version", "2.0")
+    apt_clean_cal.add("x-wr-calname", f"Уборки: {apt_title}")
 
-with open("cal/cleaning.ics", "wb") as f:
-    f.write(cleaning_cal.to_ical())
+    for checkout_date in sorted(checkout_dates):
+        clean_event = Event()
+        clean_event.add("summary", f"Уборка: {apt_title}")
+        clean_event.add("dtstart", checkout_date)
+        # Для события на весь день DTEND ставим на следующий день
+        clean_event.add("dtend", checkout_date + timedelta(days=1))
+        clean_event.add(
+            "uid",
+            f"clean-{apt_name}-{checkout_date.strftime('%Y%m%d')}@kldapartments",
+        )
+        apt_clean_cal.add_component(clean_event)
+
+    with open(f"cal/cleaning_{apt_name}.ics", "wb") as f:
+        f.write(apt_clean_cal.to_ical())
 
 # Сохраняем общий JSON для сайта
 with open("cal/bookings.json", "w", encoding="utf-8") as f:
