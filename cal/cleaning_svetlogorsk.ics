@@ -4,6 +4,12 @@ PRODID:-//KLDapartments//Cleaning Svetlogorsk//RU
 X-WR-CALNAME:Уборки: Svetlogorsk
 BEGIN:VEVENT
 SUMMARY:Уборка: Svetlogorsk
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+UID:clean-svetlogorsk-20261219@kldapartments
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Уборка: Svetlogorsk
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 UID:clean-svetlogorsk-20270107@kldapartments
