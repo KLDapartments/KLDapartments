@@ -52,6 +52,12 @@ UID:clean-svetlogorsk-20270617@kldapartments
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:Уборка: Svetlogorsk
+DTSTART;VALUE=DATE:20270706
+DTEND;VALUE=DATE:20270707
+UID:clean-svetlogorsk-20270706@kldapartments
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Уборка: Svetlogorsk
 DTSTART;VALUE=DATE:20270716
 DTEND;VALUE=DATE:20270717
 UID:clean-svetlogorsk-20270716@kldapartments
